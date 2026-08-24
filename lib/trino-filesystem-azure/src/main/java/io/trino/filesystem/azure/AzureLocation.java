@@ -34,6 +34,7 @@ class AzureLocation
     private final String scheme;
     private final String account;
     private final String endpoint;
+    private final String host;
 
     /**
      * Creates a new location based on the endpoint, storage account, container and blob path parsed from the location.
@@ -78,7 +79,7 @@ class AzureLocation
 
         // storage account is the first label of the host
         checkArgument(location.host().isPresent(), invalidLocationMessage, location);
-        String host = location.host().get();
+        this.host = location.host().get();
         int accountSplit = host.indexOf('.');
         checkArgument(
                 accountSplit > 0,
@@ -123,6 +124,11 @@ class AzureLocation
     public String endpoint()
     {
         return endpoint;
+    }
+    
+    public String host()
+    {
+        return host;
     }
 
     public String path()

@@ -22,7 +22,7 @@ public sealed interface AzureAuth
                 AzureAuthOauth,
                 AzureAuthSasToken
 {
-    void setAuth(String storageAccount, BlobContainerClientBuilder builder);
+    void setAuth(AzureLocation location, BlobContainerClientBuilder builder);
 
-    void setAuth(String storageAccount, DataLakeServiceClientBuilder builder);
+    void setAuth(AzureLocation location, DataLakeServiceClientBuilder builder);
 }

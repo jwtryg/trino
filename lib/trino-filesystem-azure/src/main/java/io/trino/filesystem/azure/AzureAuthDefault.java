@@ -34,13 +34,13 @@ public final class AzureAuthDefault
     }
 
     @Override
-    public void setAuth(String storageAccount, BlobContainerClientBuilder builder)
+    public void setAuth(AzureLocation location, BlobContainerClientBuilder builder)
     {
         builder.credential(credential);
     }
 
     @Override
-    public void setAuth(String storageAccount, DataLakeServiceClientBuilder builder)
+    public void setAuth(AzureLocation location, DataLakeServiceClientBuilder builder)
     {
         builder.credential(credential);
     }

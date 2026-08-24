@@ -37,14 +37,14 @@ public final class AzureAuthAccessKey
     }
 
     @Override
-    public void setAuth(String storageAccount, BlobContainerClientBuilder builder)
+    public void setAuth(AzureLocation location, BlobContainerClientBuilder builder)
     {
-        builder.credential(new StorageSharedKeyCredential(storageAccount, accessKey));
+        builder.credential(new StorageSharedKeyCredential(location.account(), accessKey));
     }
 
     @Override
-    public void setAuth(String storageAccount, DataLakeServiceClientBuilder builder)
+    public void setAuth(AzureLocation location, DataLakeServiceClientBuilder builder)
     {
-        builder.credential(new StorageSharedKeyCredential(storageAccount, accessKey));
+        builder.credential(new StorageSharedKeyCredential(location.account(), accessKey));
     }
 }

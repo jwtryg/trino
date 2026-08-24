@@ -699,7 +699,7 @@ public class AzureFileSystem
 
         key.ifPresent(encryption -> builder.customerProvidedKey(blobCustomerProvidedKey(encryption)));
 
-        azureAuth.setAuth(location.account(), builder);
+        azureAuth.setAuth(location, builder);
         location.container().ifPresent(builder::containerName);
         return builder.buildClient();
     }
@@ -714,7 +714,7 @@ public class AzureFileSystem
                 .clientOptions(new ClientOptions().setTracingOptions(tracingOptions))
                 .endpoint("https://%s.dfs.%s".formatted(location.account(), validatedEndpoint(location)));
         key.ifPresent(encryption -> builder.customerProvidedKey(lakeCustomerProvidedKey(encryption)));
-        azureAuth.setAuth(location.account(), builder);
+        azureAuth.setAuth(location, builder);
         DataLakeServiceClient client = builder.buildClient();
         DataLakeFileSystemClient fileSystemClient = client.getFileSystemClient(location.container().orElseThrow());
         // SAS tokens are scoped to an existing container; directory-scoped tokens cannot perform container-level operations

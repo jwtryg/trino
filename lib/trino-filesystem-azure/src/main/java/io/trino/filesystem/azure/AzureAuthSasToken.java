@@ -30,21 +30,21 @@ public final class AzureAuthSasToken
     }
 
     @Override
-    public void setAuth(String storageAccount, BlobContainerClientBuilder builder)
+    public void setAuth(AzureLocation location, BlobContainerClientBuilder builder)
     {
-        String sasToken = sasTokens.get(storageAccount);
+        String sasToken = sasTokens.get(location.host());
         if (sasToken == null) {
-            throw new IllegalStateException("No SAS token provided for storage account: " + storageAccount);
+            throw new IllegalStateException("No SAS token provided for storage account: " + location.account());
         }
         builder.sasToken(sasToken);
     }
 
     @Override
-    public void setAuth(String storageAccount, DataLakeServiceClientBuilder builder)
+    public void setAuth(AzureLocation location, DataLakeServiceClientBuilder builder)
     {
-        String sasToken = sasTokens.get(storageAccount);
+        String sasToken = sasTokens.get(location.host());
         if (sasToken == null) {
-            throw new IllegalStateException("No SAS token provided for storage account: " + storageAccount);
+            throw new IllegalStateException("No SAS token provided for storage account: " + location.account());
         }
         builder.sasToken(sasToken);
     }
